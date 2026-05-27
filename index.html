@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upsell - Pack STL de Navios de Guerra e Submarinos</title>
+    <meta name="description"
+        content="A maior coleção de Navios de Guerra e Submarinos STL para impressão 3D.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.utmify.com.br">
+
+    <link rel="preload" as="image" href="assets/mockup - navio.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- CSS responsivo do Modal de Upsell -->
+    <style>
+
+        .upsell-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            overflow-y: auto;
+            padding: 20px 10px;
+            box-sizing: border-box;
+        }
+
+        .upsell-modal-content {
+            background: #111;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            border: 1px solid #333;
+            position: relative;
+            box-sizing: border-box;
+            margin: auto;
+        }
+
+        .upsell-modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: #888;
+            font-size: 28px;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+            transition: color 0.2s;
+        }
+
+        .upsell-modal-close:hover {
+            color: #fff;
+        }
+
+        .upsell-modal-badge {
+            background: #e0faec;
+            color: #00b050;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .upsell-modal-title {
+            color: #fff;
+            font-size: 1.5rem;
+            margin: 0 0 10px 0;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .upsell-modal-price-box {
+            background: #1a1a1a;
+            border: 1px dashed #444;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .upsell-modal-price-old {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .upsell-modal-price-new {
+            color: #00b050;
+            font-weight: 800;
+            font-size: 1.5rem;
+            display: block;
+        }
+
+        .upsell-modal-image {
+            width: 100%;
+            max-width: 130px;
+            margin: 0 auto 10px auto;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .upsell-modal-description {
+            color: #ccc;
+            font-size: 0.95rem;
+            margin: 0 0 20px 0;
+            line-height: 1.4;
+        }
+
+        .upsell-modal-btn-accept {
+            margin-bottom: 15px !important;
+            font-size: 1.1rem !important;
+            padding: 15px !important;
+            display: block;
+            text-decoration: none;
+        }
+
+        .upsell-modal-btn-decline {
+            color: #888;
+            text-decoration: underline;
+            font-size: 0.9rem;
+            display: block;
+            margin-top: 10px;
+            transition: color 0.2s;
+        }
+
+        .upsell-modal-btn-decline:hover {
+            color: #ccc;
+        }
+
+        @media (max-width: 480px) {
+            .upsell-modal-content {
+                padding: 18px 15px 15px 15px;
+                border-radius: 12px;
+            }
+
+            .upsell-modal-close {
+                top: 6px;
+                right: 12px;
+                font-size: 24px;
+            }
+
+            .upsell-modal-badge {
+                font-size: 0.75rem;
+                padding: 3px 6px;
+                margin-bottom: 8px;
+            }
+
+            .upsell-modal-title {
+                font-size: 1.15rem;
+                margin-bottom: 6px;
+            }
+
+            .upsell-modal-price-box {
+                padding: 6px 12px;
+                margin-bottom: 8px;
+                border-radius: 6px;
+            }
+
+            .upsell-modal-price-old {
+                font-size: 0.8rem;
+            }
+
+            .upsell-modal-price-new {
+                font-size: 1.2rem;
+            }
+
+            .upsell-modal-image {
+                max-width: 110px;
+                margin-bottom: 8px;
+            }
+
+            .upsell-modal-description {
+                font-size: 0.78rem;
+                margin-bottom: 10px;
+                line-height: 1.3;
+            }
+
+            .upsell-modal-btn-accept {
+                margin-bottom: 8px !important;
+                font-size: 0.95rem !important;
+                padding: 10px !important;
+            }
+
+            .upsell-modal-btn-decline {
+                font-size: 0.78rem;
+                margin-top: 6px;
+            }
+        }
+
+        
+        /* ===== EXIT INTENT POPUP ===== */
+        #exit-popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            z-index: 99999;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(6px);
+            padding: 16px;
+            box-sizing: border-box;
+            animation: exitFadeIn 0.25s ease;
+        }
+        #exit-popup-overlay.active {
+            display: flex;
+        }
+        @keyframes exitFadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+        #exit-popup-box {
+            background: linear-gradient(160deg, #151515 0%, #0d0d0d 100%);
+            border: 1px solid #2a2a2a;
+            border-top: 3px solid #F59E0B;
+            border-radius: 16px;
+            padding: 22px 22px 18px;
+            max-width: 380px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(245,158,11,0.08);
+            position: relative;
+            text-align: center;
+            box-sizing: border-box;
+            animation: exitSlideUp 0.3s cubic-bezier(0.34,1.56,0.64,1);
+        }
+        @keyframes exitSlideUp {
+            from { transform: translateY(30px) scale(0.96); opacity: 0; }
+            to   { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        #exit-popup-close {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            background: none;
+            border: none;
+            color: #555;
+            font-size: 22px;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+            transition: color 0.2s;
+            font-family: inherit;
+        }
+        #exit-popup-close:hover { color: #999; }
+        .ep-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245,158,11,0.12);
+            border: 1px solid rgba(245,158,11,0.3);
+            color: #F59E0B;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            padding: 4px 10px;
+            border-radius: 30px;
+            margin-bottom: 12px;
+        }
+        .ep-eyebrow svg { width: 12px; height: 12px; fill: currentColor; flex-shrink: 0; }
+        #exit-popup-box h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.25;
+            margin: 0 0 6px;
+            text-transform: uppercase;
+            letter-spacing: -0.3px;
+        }
+        #exit-popup-box h2 span { color: #F59E0B; }
+        .ep-sub {
+            font-size: 0.82rem;
+            color: #aaa;
+            margin: 0 0 14px;
+            line-height: 1.45;
+        }
+        .ep-mockup {
+            width: 140px;
+            height: auto;
+            margin: 0 auto 12px;
+            display: block;
+            border-radius: 8px;
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.7));
+        }
+        .ep-price-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            background: rgba(20,20,20,0.8);
+            border: 1px dashed #333;
+            border-radius: 10px;
+            padding: 8px 16px;
+        }
+        .ep-price-old {
+            font-size: 0.85rem;
+            color: #666;
+            text-decoration: line-through;
+            font-weight: 600;
+        }
+        .ep-price-new {
+            font-size: 1.55rem;
+            font-weight: 900;
+            color: #4ade80;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: -0.5px;
+        }
+        .ep-discount-tag {
+            background: #4ade80;
+            color: #000;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .ep-cta-btn {
+            display: block;
+            width: 100%;
+            padding: 13px 20px;
+            background: linear-gradient(135deg, #556B2F 0%, #6a8a3a 100%);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.25s;
+            box-shadow: 0 4px 18px rgba(85,107,47,0.45);
+            margin-bottom: 8px;
+        }
+        .ep-cta-btn:hover {
+            background: linear-gradient(135deg, #6a8a3a 0%, #7fa845 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(85,107,47,0.55);
+        }
+        .ep-decline {
+            font-size: 0.72rem;
+            color: #555;
+            cursor: pointer;
+            text-decoration: underline;
+            background: none;
+            border: none;
+            font-family: inherit;
+            transition: color 0.2s;
+        }
+        .ep-decline:hover { color: #888; }
+        @media (max-width: 420px) {
+            #exit-popup-box { padding: 18px 16px 14px; }
+            #exit-popup-box h2 { font-size: 1.1rem; }
+            .ep-mockup { width: 110px; }
+            .ep-price-new { font-size: 1.3rem; }
+            .ep-cta-btn { font-size: 0.88rem; padding: 11px 16px; }
+        }
+
+        /* Estilo para as imagens das Provas Sociais editadas */
+        .social-proof-slide {
+            overflow: hidden;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .social-proof-slide img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 15px;
+        }
+
+        /* Efeito de degradê na parte inferior das imagens do carrossel */
+        .carousel-item {
+            position: relative;
+        }
+        .carousel-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: linear-gradient(to bottom, transparent, #0d0d0d);
+            pointer-events: none;
+            z-index: 1;
+        }
+    
+    </style>
+
+    <!-- Swiper.js CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- PIXEL META & UTMIFY -->
+    <!-- TOKEN META API: EAALftZAspfLUBRaJd4pUZAWEhnvTzEh8StAm5uU0sp1SXZAquZA7N4Pz4eNDWWMUObLFTgMB9iSia4THDMZApZCMyUO0qa7ewYtlj663d7UtiP0iCOVYP0Ddm4xEzVZBJXuMSCJnSblCWMnnCS6ipqZCvs8OSR66XscCKpAwAgax1g9FwrUP6loEZBOZAMpHvhgspZAZCgZDZD -->
+
+    <!-- Meta Pixel + Invisible Ghost Tracking - LeadFlow -->
+    <script>
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            };
+            if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+            n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s)
+        }(window, document, 'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '1455024295909896');
+        fbq('track', 'PageView');
+
+        (function () {
+            function encodeToInvisible(text) {
+                var binary = "";
+                for (var i = 0; i < text.length; i++) {
+                    var bin = text[i].charCodeAt(0).toString(2);
+                    binary += "00000000".substring(bin.length) + bin;
+                }
+                var invisible = "";
+                for (var i = 0; i < binary.length; i++) {
+                    // Caracteres de largura zero reais (U+200B = zero-width space, U+200C = zero-width non-joiner)
+                    invisible += (binary[i] === '0') ? '\u200B' : '\u200C';
+                }
+                return invisible;
+            }
+
+            var params = new URLSearchParams(window.location.search);
+            var utmData = [];
+            ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'campaign_id', 'adset_id', 'ad_id', 'src', 'ad'].forEach(function (key) {
+                var val = params.get(key);
+                if (val) utmData.push(key + '=' + encodeURIComponent(val));
+            });
+
+            if (utmData.length === 0) return;
+            var ghostTag = encodeToInvisible(utmData.join('&'));
+
+            function injectLink(b) {
+                if (!b.href || b.href.startsWith('javascript:')) return;
+                try {
+                    var url = new URL(b.href);
+                    if (b.href.indexOf('wa.me') !== -1 || b.href.indexOf('api.whatsapp.com') !== -1 || b.href.indexOf('whatsapp.com/send') !== -1) {
+                        var currentText = url.searchParams.get('text') || '';
+                        currentText = currentText.replace(/\s*\[REF:[^\]]+\]/g, "");
+                        currentText = currentText.replace(/[\u200B\u200C]{10,}/g, "");
+                        url.searchParams.set('text', currentText + ghostTag);
+                        b.href = url.toString();
+                    } else {
+                        utmData.forEach(function (pair) {
+                            var parts = pair.split('=');
+                            if (!url.searchParams.has(parts[0])) url.searchParams.set(parts[0], decodeURIComponent(parts[1]));
+                        });
+                        b.href = url.toString();
+                    }
+                } catch (e) { }
+            }
+
+            function injectAll() { document.querySelectorAll('a').forEach(injectLink); }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', injectAll);
+            } else {
+                injectAll();
+            }
+            window.addEventListener('load', injectAll);
+
+            document.addEventListener('DOMContentLoaded', function () {
+                var obs = new MutationObserver(function (mutations) {
+                    mutations.forEach(function (m) {
+                        m.addedNodes.forEach(function (node) {
+                            if (node.nodeType !== 1) return;
+                            if (node.tagName === 'A') injectLink(node);
+                            if (node.querySelectorAll) node.querySelectorAll('a').forEach(injectLink);
+                        });
+                    });
+                });
+                obs.observe(document.body, { childList: true, subtree: true });
+            });
+
+            document.addEventListener('click', function (e) {
+                var el = e.target;
+                while (el && el.tagName !== 'A') el = el.parentElement;
+                if (!el || !el.href) return;
+                if (el.href.indexOf('wa.me') !== -1 || el.href.indexOf('api.whatsapp.com') !== -1 || el.href.indexOf('whatsapp.com/send') !== -1) {
+                    injectLink(el);
+                } else if (el.href.indexOf('ggcheckout.app') !== -1) {
+                    if (typeof fbq === 'function') {
+                        fbq('track', 'InitiateCheckout');
+                    }
+                }
+            }, true);
+        })();
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+            src="https://www.facebook.com/tr?id=1455024295909896&ev=PageView&noscript=1" /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Scripts UTMify -->
+    <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck
+        data-utmify-prevent-subids async defer></script>
+
+    <script>
+        window.pixelId = "692cd7f5a578e2dd573d526b";
+        var a = document.createElement("script");
+        a.setAttribute("async", "");
+        a.setAttribute("defer", "");
+        a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+        document.head.appendChild(a);
+    </script>
+    <!-- End Scripts UTMify -->
+</head>
+
+<body>
+    <div class="top-announcement-bar">
+        <svg viewBox="0 0 24 24">
+            <path
+                d="M12 2c0 1.8-1.4 3.5-3 5.5-1.6 2-2 4-2 6.5 0 3.8 3.1 7 7 7s7-3.2 7-7c0-2.5-.4-4.5-2-6.5-1.6-2-3-3.7-3-5.5z">
+            </path>
+        </svg>
+        ESPERE! SEU PEDIDO AINDA NÃO ESTÁ COMPLETO...
+    </div>
+
+    <!-- NOTIFICAÇÃO DE VENDA -->
+    <div id="sale-notification" class="sale-notification">
+        <div class="sale-content">
+            <div class="cart-icon-bg">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+            </div>
+            <div class="sale-info">
+                <span class="sale-name" id="sale-name">Carlos M. - Recife, PE</span>
+                <span class="sale-action">acabou de comprar <span class="dot-online"></span></span>
+                <span class="sale-count">12 pessoas no site</span>
+            </div>
+            <button class="sale-close" id="sale-close">&times;</button>
+        </div>
+    </div>
+
+
+    <!-- HERO PRINCIPAL -->
+    <header class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="badge">Acesso Vitalício</span>
+                <h1>Você garantiu suas aeronaves! Agora leve mais de <span class="accent-text">50 STLs de Navios Militares e Submarinos</span></h1>
+            </div>
+
+            <div class="hero-mockup-container">
+                <div class="floating-tag tag-shopee">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/f/fe/Shopee.svg" alt="Shopee" width="38"
+                        height="38" decoding="async">
+                    <div class="tag-text">
+                        <small>Navios + Vendidos na</small>
+                        <strong>Shopee</strong>
+                    </div>
+                </div>
+                <div class="floating-tag tag-ml">
+                    <img src="assets/logo mercado livre.webp" alt="Mercado Livre" width="38" height="38"
+                        decoding="async">
+                    <div class="tag-text">
+                        <small>Navios + Vendidos no</small>
+                        <strong>Mercado Livre</strong>
+                    </div>
+                </div>
+                <img src="assets/mockup - navio.png" alt="Mockup HeroNaves Premium" height="600"
+                    class="main-mockup" fetchpriority="high">
+            </div>
+
+            <div class="hero-cta-wrapper">
+                <p class="hero-subheadline">Seu pedido das aeronaves já está confirmado! Complete agora sua coleção com nosso pack exclusivo de <span class="accent-text">Navios, Submarinos e Porta-Aviões</span> incrivelmente detalhados por um valor especial.</p>
+
+
+                <div class="trust-badge-hero">
+                    <div class="trust-text">
+                        Você recebe o acesso na hora, direto no seu <img src="assets/logo whatsapp.webp" alt="WhatsApp"
+                            class="inline-icon" width="20" height="20" decoding="async">
+                        <strong>WhatsApp</strong><br>
+                        e no seu <img src="assets/icon_email.webp" alt="E-mail" class="inline-icon" width="20"
+                            height="20" decoding="async">
+                        <strong>e-mail</strong>
+                    </div>
+                    <div class="trust-avatars">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+                        <img src="https://randomuser.me/api/portraits/men/85.jpg" alt="User">
+                        <img src="https://randomuser.me/api/portraits/men/62.jpg" alt="User">
+                        <img src="https://randomuser.me/api/portraits/men/46.jpg" alt="User">
+                    </div>
+                    <div class="trust-rating">
+                        <strong>AVALIAÇÃO 4.9!</strong>
+                        <div class="stars">
+                            <svg viewBox="0 0 24 24" fill="#facc15" width="20" height="20">
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                            </svg>
+                            <svg viewBox="0 0 24 24" fill="#facc15" width="20" height="20">
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                            </svg>
+                            <svg viewBox="0 0 24 24" fill="#facc15" width="20" height="20">
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                            </svg>
+                            <svg viewBox="0 0 24 24" fill="#facc15" width="20" height="20">
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                            </svg>
+                            <svg viewBox="0 0 24 24" fill="#facc15" width="20" height="20">
+                                <path
+                                    d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 45px; margin-bottom: 20px;">
+                    <a href="#oferta" class="cta-button opp-btn pulse-anim" style="font-size: 1rem; padding: 12px 30px; display: inline-block;">QUERO ACESSAR A COLEÇÃO AGORA</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CARROSSEL ANÚNCIOS -->
+    <div class="announcement-marquee">
+        <div class="marquee-content">
+            <span class="marquee-item"><svg class="marquee-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 2c0 1.8-1.4 3.5-3 5.5-1.6 2-2 4-2 6.5 0 3.8 3.1 7 7 7s7-3.2 7-7c0-2.5-.4-4.5-2-6.5-1.6-2-3-3.7-3-5.5z">
+                    </path>
+                </svg> OFERTA POR TEMPO LIMITADO</span>
+            <span class="marquee-item"><svg class="marquee-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 2c0 1.8-1.4 3.5-3 5.5-1.6 2-2 4-2 6.5 0 3.8 3.1 7 7 7s7-3.2 7-7c0-2.5-.4-4.5-2-6.5-1.6-2-3-3.7-3-5.5z">
+                    </path>
+                </svg> ACESSO VITALÍCIO</span>
+            <span class="marquee-item"><svg class="marquee-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z">
+                    </path>
+                </svg> MODELOS VALIDADOS PARA VENDA</span>
+            <span class="marquee-item"><svg class="marquee-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path>
+                </svg> DOWNLOAD IMEDIATO</span>
+            <!-- Duplicados para o loop -->
+            <span class="marquee-item"><svg class="marquee-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 2c0 1.8-1.4 3.5-3 5.5-1.6 2-2 4-2 6.5 0 3.8 3.1 7 7 7s7-3.2 7-7c0-2.5-.4-4.5-2-6.5-1.6-2-3-3.7-3-5.5z">
+                    </path>
+                </svg> OFERTA POR TEMPO LIMITADO</span>
+            <span class="marquee-item"><svg class="marquee-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                </svg> HANGAR DIGITAL VITALÍCIO</span>
+            <span class="marquee-item"><svg class="marquee-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z">
+                    </path>
+                </svg> MODELOS VALIDADOS PARA VENDA</span>
+            <span class="marquee-item"><svg class="marquee-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"></path>
+                </svg> DOWNLOAD IMEDIATO</span>
+        </div>
+    </div>
+
+
+
+    <!-- SESSÃO COMO FUNCIONA -->
+    <section class="how-it-works py-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Como <span class="accent-text">funciona?</span></h2>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card reveal-up">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                    </div>
+                    <h3>1. Baixe os arquivos STL</h3>
+                </div>
+                <div class="step-card reveal-up">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M6 9V2h12v7"></path>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                    </div>
+                    <h3>2. Imprima em sua impressora 3D</h3>
+                </div>
+                <div class="step-card reveal-up">
+                    <div class="step-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                        </svg>
+                    </div>
+                    <h3>3. Monte, colecione ou revenda</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA DE NAVIOS -->
+    <section class="naval-gallery py-section bg-dark">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 style="text-transform: uppercase;">Alguns navios e submarinos disponíveis no <span class="accent-text">acervo</span></h2>
+                <p>Arquivo STL das frotas navais mais famosas e mais compradas, prontas para ganhar vida na sua impressora.</p>
+            </div>
+        </div>
+
+        <!-- Fila 1: esquerda -->
+        <div class="naval-marquee-wrap">
+            <div class="naval-marquee" id="marquee-1">
+                <div class="naval-card"><img src="assets/img do carrossel 01.webp" alt="Navio 1" loading="lazy"><span>Encouraçado Bismarck</span></div>
+                <div class="naval-card"><img src="assets/img do carrossel 02.webp" alt="Navio 2" loading="lazy"><span>Cruzador USS Ticonderoga</span></div>
+                <div class="naval-card"><img src="assets/img do carrossel 03.webp" alt="Navio 3" loading="lazy"><span>Submarino Classe Los Angeles</span></div>
+                <div class="naval-card"><img src="assets/img do carrossel 04.webp" alt="Navio 4" loading="lazy"><span>Destróier Arleigh Burke</span></div>
+                <div class="naval-card"><img src="assets/img do carrossel 05.webp" alt="Navio 5" loading="lazy"><span>Fragata Tipo 45</span></div>
+                <!-- Duplicados para o loop infinito -->
+                <div class="naval-card"><img src="assets/img do carrossel 01.webp" alt="Navio 1" loading="lazy"><span>Encouraçado Bismarck</span></div>
+                <div class="naval-card"><img src="assets/img do carrossel 02.webp" alt="Navio 2" loading="lazy"><span>Cruzador USS Ticonderoga</span></div>
+                <div class="naval-card"><img src="assets/img do carrossel 03.webp" alt="Navio 3" loading="lazy"><span>Submarino Classe Los Angeles</span></div>
+                <div class="naval-card"><img src="assets/img do carrossel 04.webp" alt="Navio 4" loading="lazy"><span>Destróier Arleigh Burke</span></div>
+                <div class="naval-card"><img src="assets/img do carrossel 05.webp" alt="Navio 5" loading="lazy"><span>Fragata Tipo 45</span></div>
+            </div>
+        </div>
+
+        <!-- Fila 2: direita -->
+        <div class="naval-marquee-wrap" style="margin-top: 20px;">
+            <div class="naval-marquee naval-marquee-reverse" id="marquee-2">
+                <div class="naval-card"><img src="assets/img do carrossel 06.webp" alt="Navio 6" loading="lazy"><span>Porta-Aviões USS Nimitz</span></div>
+                <div class="naval-card"><img src="assets/img do carrossel 07.webp" alt="Navio 7" loading="lazy"><span>Submarino U-Boot Type VII</span></div>
+                <div class="naval-card"><img src="assets/img do carrossel 08.webp" alt="Navio 8" loading="lazy"><span>Fragata Álvaro de Bazán</span></div>
+                <div class="naval-card"><img src="assets/img do carrossel 09.webp" alt="Navio 9" loading="lazy"><span>Encouraçado Yamato</span></div>
+                <div class="naval-card"><img src="assets/img do carrossel 10.webp" alt="Navio 10" loading="lazy"><span>Navio de Assalto Anfíbio</span></div>
+                <!-- Duplicados para o loop infinito -->
+                <div class="naval-card"><img src="assets/img do carrossel 06.webp" alt="Navio 6" loading="lazy"><span>Porta-Aviões USS Nimitz</span></div>
+                <div class="naval-card"><img src="assets/img do carrossel 07.webp" alt="Navio 7" loading="lazy"><span>Submarino U-Boot Type VII</span></div>
+                <div class="naval-card"><img src="assets/img do carrossel 08.webp" alt="Navio 8" loading="lazy"><span>Fragata Álvaro de Bazán</span></div>
+                <div class="naval-card"><img src="assets/img do carrossel 09.webp" alt="Navio 9" loading="lazy"><span>Encouraçado Yamato</span></div>
+                <div class="naval-card"><img src="assets/img do carrossel 10.webp" alt="Navio 10" loading="lazy"><span>Navio de Assalto Anfíbio</span></div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 45px; margin-bottom: 20px;">
+            <a href="#oferta" class="cta-button opp-btn pulse-anim" style="font-size: 1rem; padding: 12px 30px; display: inline-block;">QUERO ACESSAR A COLEÇÃO AGORA</a>
+        </div>
+    </section>
+
+    <!-- PARA QUEM É A HERONAVES -->
+    
+
+
+
+
+    
+    <!-- O QUE VOCÊ VAI RECEBER -->
+    <section class="what-you-receive py-section" style="background: #151515; border-top: 1px solid #222;">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Tudo o que você vai <span class="accent-text">receber</span></h2>
+                <p>O pacote mais completo e detalhado para sua impressora 3D.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item reveal-up" style="background: #111; border: 1px solid #333;">
+                    <div style="background: rgba(50, 188, 173, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#32BCAD" stroke-width="1.5" style="width: 30px; height: 30px; margin: 0;">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                    </div>
+                    <h3>+50 Modelos STL Premium</h3>
+                    <p>Mais de 50 arquivos ultra detalhados de Navios Militares, Porta-Aviões e Submarinos.</p>
+                </div>
+                
+                <div class="feature-item reveal-up" style="background: #111; border: 1px solid #333;">
+                    <div style="background: rgba(50, 188, 173, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#32BCAD" stroke-width="1.5" style="width: 30px; height: 30px; margin: 0;">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Arquivos Validados</h3>
+                    <p>Malhas 100% testadas e otimizadas para garantir a melhor impressão sem desperdício de material.</p>
+                </div>
+                
+                <div class="feature-item reveal-up" style="background: #111; border: 1px solid #333;">
+                    <div style="background: rgba(50, 188, 173, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#32BCAD" stroke-width="1.5" style="width: 30px; height: 30px; margin: 0;">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h3>Licença Comercial</h3>
+                    <p>Permissão total para imprimir e vender as peças físicas livremente, ficando com 100% dos lucros.</p>
+                </div>
+                
+                <div class="feature-item reveal-up" style="background: #111; border: 1px solid #333;">
+                    <div style="background: rgba(50, 188, 173, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#32BCAD" stroke-width="1.5" style="width: 30px; height: 30px; margin: 0;">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <h3>Acesso Vitalício</h3>
+                    <p>Baixe os arquivos onde e quando quiser, sem nunca pagar mensalidades adicionais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SESSÃO VÍDEOS -->
+    <section class="videos py-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Veja alguns modelos em <span class="accent-text">detalhes</span></h2>
+                <p>Modelos extremamente detalhados para colecionar, decorar ou revender.</p>
+            </div>
+            <div class="video-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+                <div class="video-wrap">
+                    <video src="assets/video amostra 01 .mp4" class="square-video" autoplay loop muted playsinline
+                        preload="metadata" style="border-radius: 12px; width: 100%; height: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.5);"></video>
+                </div>
+                <div class="video-wrap">
+                    <video src="assets/video amostra 02 .mp4" class="square-video" autoplay loop muted playsinline
+                        preload="metadata" style="border-radius: 12px; width: 100%; height: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.5);"></video>
+                </div>
+                <div class="video-wrap">
+                    <video src="assets/video amostra 03 .mp4" class="square-video" autoplay loop muted playsinline
+                        preload="metadata" style="border-radius: 12px; width: 100%; height: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.5);"></video>
+                </div>
+                
+            </div>
+
+            <div class="video-caption-wrapper">
+                <p class="video-caption">Os arquivos são de fácil visualização e já vão organizados dentro do acesso
+                    para você clicar e imprimir!</p>
+            </div>
+            <div style="text-align: center; margin-top: 45px; margin-bottom: 20px;">
+                <a href="#oferta" class="cta-button opp-btn pulse-anim" style="font-size: 1rem; padding: 12px 30px; display: inline-block;">QUERO ACESSAR A COLEÇÃO AGORA</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- COMPATIBILIDADE IMPRESSORAS -->
+    <div class="printer-compatibility">
+        <div class="container">
+            <p class="compatibility-title">COMPATÍVEL COM TODAS AS IMPRESSORAS 3D</p>
+            <div class="printer-marquee">
+                <div class="printer-track">
+                    <span>ELEGOO</span>
+                    <span class="dot">•</span>
+                    <span>FLSUN</span>
+                    <span class="dot">•</span>
+                    <span>PRUSA</span>
+                    <span class="dot">•</span>
+                    <span>ANKERMAKE</span>
+                    <span class="dot">•</span>
+                    <span>SNAPMAKER</span>
+                    <span class="dot">•</span>
+                    <span>BAMBU LAB</span>
+                    <span class="dot">•</span>
+                    <span>ANYCUBIC</span>
+                    <span class="dot">•</span>
+                    <span>CREALITY</span>
+                    <!-- Duplicados para o loop -->
+                    <span class="dot">•</span>
+                    <span>ELEGOO</span>
+                    <span class="dot">•</span>
+                    <span>FLSUN</span>
+                    <span class="dot">•</span>
+                    <span>PRUSA</span>
+                    <span class="dot">•</span>
+                    <span>ANKERMAKE</span>
+                    <span class="dot">•</span>
+                    <span>SNAPMAKER</span>
+                    <span class="dot">•</span>
+                    <span>BAMBU LAB</span>
+                    <span class="dot">•</span>
+                    <span>ANYCUBIC</span>
+                    <span class="dot">•</span>
+                    <span>CREALITY</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SESSÃO OPORTUNIDADE -->
+    
+
+
+    <!-- SEÇÃO 2 — O QUE VOCÊ RECEBE -->
+    <section class="what-you-get py-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 class="accent-text">VANTAGENS!</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item reveal-left">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <h3>Economia de tempo</h3>
+                    <p>Pare de perder horas modelando. Receba tudo pronto e testado em segundos.</p>
+                </div>
+                <div class="feature-item reveal-right">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                    </svg>
+                    <h3>Alta demanda</h3>
+                    <p>Produto que não satura, vendem em alta escala no Brasil e no mundo, todos os dias.</p>
+                </div>
+                <div class="feature-item reveal-left">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <h3>Comercial Liberado</h3>
+                    <p>Licença para vender as peças impressas sem custos adicionais de royalties.</p>
+                </div>
+                <div class="feature-item reveal-right">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                    </svg>
+                    <h3>Coleção Infinita: Produza ou Venda</h3>
+                    <p>Mais de 150 modelos STL. Monte sua coleção pessoal economizando milhares de reais ou fature alto
+                        vendendo cada miniatura por R$ 80 a R$ 250 no Instagram, Shopee e Mercado Livre.</p>
+                </div>
+            </div>
+
+            <div class="immediate-access-banner reveal-up" style="background: #111; padding: 30px; border-radius: 12px; margin-bottom: 30px; border: 1px dashed #333; text-align: center;">
+                <h3 style="color: #F59E0B; margin-bottom: 20px; font-size: 1.4rem;">Detalhes Técnicos dos Arquivos</h3>
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+                    <div style="flex: 1; min-width: 250px; background: #1a1a1a; padding: 20px; border-radius: 8px;">
+                        <strong style="color: #fff; display: block; margin-bottom: 8px; font-size: 1.1rem;">Alta Resolução (High-Poly)</strong>
+                        <span style="color: #a0aec0; font-size: 0.95rem; line-height: 1.4; display: block;">Modelos ricos em detalhes, perfeitos para entregar miniaturas premium em resina ou filamento.</span>
+                    </div>
+                    <div style="flex: 1; min-width: 250px; background: #1a1a1a; padding: 20px; border-radius: 8px;">
+                        <strong style="color: #fff; display: block; margin-bottom: 8px; font-size: 1.1rem;">Malhas Validadas</strong>
+                        <span style="color: #a0aec0; font-size: 0.95rem; line-height: 1.4; display: block;">Arquivos 100% testados, sem falhas de geometria que estragam impressões e gastam material.</span>
+                    </div>
+                    <div style="flex: 1; min-width: 250px; background: #1a1a1a; padding: 20px; border-radius: 8px;">
+                        <strong style="color: #fff; display: block; margin-bottom: 8px; font-size: 1.1rem;">Escalabilidade</strong>
+                        <span style="color: #a0aec0; font-size: 0.95rem; line-height: 1.4; display: block;">Liberdade total para fatiar no tamanho que desejar e gerar suportes conforme a sua impressora.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="immediate-access-banner reveal-up">
+                <div class="access-content">
+                    <div class="access-icon-bg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <div class="access-text">
+                        <h4>Acesso imediato após a compra</h4>
+                        <p>Assim que o pagamento for aprovado, você já recebe acesso completo à sua coleção digital e
+                            pode começar a baixar e imprimir imediatamente.</p>
+                        <span class="access-labels">Sem espera • Sem mensalidade • Sem envio físico</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HEADER BÔNUS -->
+    
+
+    <!-- SESSÃO BÔNUS -->
+    
+
+            <!-- PROCESSO DE COMPRA E ENTREGA -->
+            <section class="delivery-process py-section">
+                <div class="container">
+                    <div class="section-header text-center">
+                        <h2>Como você <span class="accent-text">recebe o seu acesso?</span></h2>
+                        <p>O processo é 100% automatizado, seguro e imediato. Sem burocracia ou espera.</p>
+                    </div>
+
+                    <div class="process-steps-grid">
+                        <div class="process-step-card reveal-left">
+                            <div class="step-badge">PASSO 01</div>
+                            <div class="process-icon-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    <circle cx="12" cy="16" r="1"></circle>
+                                </svg>
+                            </div>
+                            <h3>Pagamento Seguro</h3>
+                            <p>Faça o pagamento via Pix ou Cartão de Crédito em nossa plataforma criptografada e segura.
+                            </p>
+                            <span class="step-highlight">Aprovação em segundos</span>
+                        </div>
+
+                        <div class="process-step-card reveal-up">
+                            <div class="step-badge">PASSO 02</div>
+                            <div class="process-icon-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path
+                                        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-7.6-13.5h.7c4.4 0 8 3.6 8 8z">
+                                    </path>
+                                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
+                                </svg>
+                            </div>
+                            <h3>Envio Instantâneo</h3>
+                            <p>No mesmo segundo da aprovação, nosso sistema envia seus dados de acesso por WhatsApp e
+                                E-mail.
+                            </p>
+                            <span class="step-highlight">Direto no seu celular</span>
+                        </div>
+
+                        <div class="process-step-card reveal-right">
+                            <div class="step-badge">PASSO 03</div>
+                            <div class="process-icon-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </div>
+                            <h3>Download e Uso</h3>
+                            <p>Acesse o painel vitalício, escolha a coleção de navios e submarinos e comece a baixar os arquivos
+                                STL
+                                de navios e submarinos na hora.
+                            </p>
+                            <span class="step-highlight">Sem limites de download</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- OFERTA -->
+            <section id="oferta" class="offer py-section bg-darker">
+                <div class="container">
+                    <div class="offer-marquee reveal-up">
+                        <div class="marquee-item">
+                            <svg viewBox="0 0 24 24" class="marquee-icon" fill="currentColor">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                            </svg>
+                            <span>OFERTA SOMENTE HOJE</span>
+                            <svg viewBox="0 0 24 24" class="marquee-icon" fill="currentColor">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="section-header text-center">
+                        <h2>Liberar meu <span class="accent-text">acesso</span></h2>
+
+                        <!-- TIMER DE URGÊNCIA REFORMULADO -->
+                        <div class="new-timer-container reveal-up">
+                            <p class="timer-label">A PROMOÇÃO TERMINA EM:</p>
+                            <div id="countdown" class="modern-timer">
+                                <div class="timer-block"><span class="timer-num">00</span><span
+                                        class="timer-text">HORAS</span>
+                                </div>
+                                <div class="timer-sep">:</div>
+                                <div class="timer-block"><span class="timer-num">00</span><span
+                                        class="timer-text">MIN</span>
+                                </div>
+                                <div class="timer-sep">:</div>
+                                <div class="timer-block"><span class="timer-num">00</span><span
+                                        class="timer-text">SEG</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="investment-copy reveal-up" style="max-width: 650px; margin-left: auto; margin-right: auto; border-left: 4px solid #F59E0B; text-align: left; font-size: 0.95rem; padding-left: 15px;">
+                            <strong>Atenção:</strong> Se você fosse comprar esses 130 modelos separadamente, gastaria facilmente <strong style="color: #F59E0B; text-decoration: line-through;">mais de R$ 450,00</strong>. Este não é apenas um gasto, mas um <strong style="color: #F59E0B;">investimento lucrativo</strong>. Com a venda de 1 ou 2 miniaturas, você já recupera o valor!
+                        </div>
+
+
+                        <div class="pix-discount-premium reveal-up"
+                            style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: rgba(50, 188, 173, 0.1); border: 1px solid rgba(50, 188, 173, 0.25); color: #32BCAD; padding: 10px 22px; border-radius: 50px; font-weight: 700; font-size: 0.95rem; margin-top: 25px; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 20px rgba(50, 188, 173, 0.15);">
+                            <svg viewBox="0 0 512 512" width="22" height="22" xmlns="http://www.w3.org/2000/svg">
+                                <path fill="#32BCAD"
+                                    d="M119.345 352.545L227.145 244.745L119.345 136.945L40.9453 215.345C24.7453 231.545 24.7453 257.945 40.9453 274.145L119.345 352.545ZM392.645 352.545L284.845 244.745L392.645 136.945L471.045 215.345C487.245 231.545 487.245 257.945 471.045 274.145L392.645 352.545ZM255.945 215.945L148.145 108.145L226.545 29.7453C242.745 13.5453 269.145 13.5453 285.345 29.7453L363.745 108.145L255.945 215.945ZM255.945 273.545L148.145 381.345L226.545 459.745C242.745 475.945 269.145 475.945 285.345 459.745L363.745 381.345L255.945 273.545Z" />
+                            </svg>
+                            Ganhe 5% de Desconto no PIX
+                        </div>
+                    </div>
+                    <div class="pricing-grid" style="display: flex; justify-content: center;">
+                        <div class="price-card premium" style="max-width: 500px;">
+                            <div class="plan-top-title">PACK COMPLETO DE NAVIOS E SUBMARINOS</div>
+                            <img src="assets/mockup - navio.png" alt="Plano Navios" class="plan-img" width="300" height="200" loading="lazy">
+                            <div class="popular-badge">OFERTA EXCLUSIVA</div>
+                            <h3 class="plan-name">PACK FROTAS NAVAIS</h3>
+                            <div class="price-container" style="justify-content: center; margin-bottom: 20px; display: flex; flex-direction: column; gap: 5px; align-items: center;">
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                                    <span style="color: #94A3B8; font-weight: 700; font-size: 0.9rem;">DE <span style="text-decoration: line-through; color: #ef4444;">R$ 97,00</span></span>
+                                    <span style="color: #22c55e; font-weight: 800; font-size: 0.85rem; text-transform: uppercase;">POR APENAS</span>
+                                </div>
+                                <div class="price" style="font-size: 3.5rem; color: #22c55e; font-weight: 900; line-height: 1;">
+                                    <span class="currency" style="font-size: 1.5rem; vertical-align: super;">R$</span>27,00
+                                </div>
+                            </div>
+                            <ul class="plan-features">
+                                <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#28a745" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Diversos Navios de Guerra 🔥</li>
+                                <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#28a745" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Submarinos e Porta-Aviões 🔥</li>
+                                <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#28a745" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Arquivos Validados p/ Impressão 🔥</li>
+                                <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#28a745" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Acesso Vitalício 🔥</li>
+                                <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#28a745" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Receba no E-mail e WhatsApp</li>
+                            </ul>
+                            <a href="https://ggcheckout.app/checkout/v5/YPNGw19ed46KOUUiQocE" target="_blank" rel="noopener" class="cta-button opp-btn pulse-anim w-100" style="margin-bottom: 0; font-size: 1.05rem; padding: 14px 20px;">ADICIONAR AO MEU PEDIDO POR R$ 27</a>
+                            <a href="https://ggcheckout.app/checkout/v5/YPNGw19ed46KOUUiQocE" style="display: block; text-align: center; color: #888; text-decoration: underline; margin-top: 15px; font-size: 0.9rem;">Não, prefiro não completar minha coleção agora.</a>
+                            <p class="delivery-notice" style="margin-top: 15px;">Acesso imediato via WhatsApp e E-mail</p>
+                        </div>
+                    </div>
+
+            <!-- GARANTIA -->
+            <section class="guarantee py-section bg-darker">
+                <div class="container text-center">
+                    <div class="guarantee-box">
+                        <img src="assets/guarante_icon.webp" alt="Garantia 30 Dias" class="guarantee-img">
+                        <h2>Risco Zero: 30 Dias de Garantia</h2>
+                        <p>Temos tanta confiança na qualidade dos nossos arquivos que oferecemos uma garantia
+                            incondicional. Se
+                            por qualquer motivo você não gostar, devolvemos 100% do seu dinheiro conforme nossa
+                            política. Sua
+                            satisfação ou seu investimento de volta.</p>
+                        <div class="secure-payment">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            Pagamento 100% Seguro
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TESTEMUNHOS -->
+            
+
+            <!-- FAQ -->
+            
+
+            <!-- BOTTOM CTA -->
+            
+
+            <!-- FOOTER -->
+            <footer class="footer bg-dark" style="text-align: center;">
+                <div class="container"
+                    style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+                    <div class="footer-bottom-row"
+                        style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 25px;">
+                        <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0;">&copy; 2024 - 2026 HeroNaves.
+                            Todos
+                            os
+                            direitos reservados.</p>
+                        <div class="footer-social" style="display: flex; align-items: center; gap: 15px;">
+                            <a href="https://www.instagram.com/garagem3dclub/" target="_blank" rel="noopener noreferrer"
+                                class="social-link" aria-label="Siga-nos no Instagram"
+                                style="color: var(--text-muted); transition: color 0.3s; display: flex;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </a>
+                            <a href="https://wa.me/5583993675962?text=Oi%2C%20quero%20garantir%20o%20acesso%20completo%20da%20Garage%203D%20Club.%20Como%20funciona%20pra%20receber%20os%20arquivos%3F"
+                                target="_blank" rel="noopener noreferrer" class="social-link"
+                                aria-label="Fale conosco pelo WhatsApp"
+                                style="color: var(--text-muted); transition: color 0.3s; display: flex;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px;">
+                                    <path
+                                        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-7.6-13.5h.7c4.4 0 8 3.6 8 8z">
+                                    </path>
+                                    <path
+                                        d="M3 21l1.6-4.9C3.1 13.5 2.5 10.5 3.5 7.5c1.1-3.1 3.9-5.4 7.5-5.4h.7c4.4 0 8 3.6 8 8s-3.6 8-8 8h-.7c-1.3 0-2.5-.3-3.6-.9L3 21z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="footer-links mb-4"
+                        style="font-size: 0.8rem; margin-bottom: 30px; width: 100%; text-align: center;">
+                        <a href="#" style="color: var(--text-muted); text-decoration: none; margin: 0 10px;">Termos de
+                            Uso</a>
+                        <a href="#" style="color: var(--text-muted); text-decoration: none; margin: 0 10px;">Política de
+                            Privacidade</a>
+                    </div>
+                    </div>
+
+                    <!-- STICKY CTA MOBILE -->
+                    <div class="sticky-cta">
+                        <div class="sticky-cta-content" style="justify-content: center;">
+                            <a href="#oferta" class="cta-button primary-btn sticky-btn"
+                                style="width: 100%; max-width: 300px;">QUERO MEU
+                                ACESSO</a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </footer>
+
+    <!-- ===== EXIT INTENT POPUP ===== -->
+    <div id="exit-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="exit-popup-title">
+        <div id="exit-popup-box">
+            <button id="exit-popup-close" aria-label="Fechar oferta">&times;</button>
+
+            <div class="ep-eyebrow">
+                <svg viewBox="0 0 24 24"><path d="M12 2c0 1.8-1.4 3.5-3 5.5-1.6 2-2 4-2 6.5 0 3.8 3.1 7 7 7s7-3.2 7-7c0-2.5-.4-4.5-2-6.5-1.6-2-3-3.7-3-5.5z"/></svg>
+                Oferta exclusiva para você
+            </div>
+
+            <h2 id="exit-popup-title">Espera! Antes de ir...<br><span>Garanta por R$&nbsp;17,90!</span></h2>
+            <p class="ep-sub">+50 STLs de Navios Militares prontos para imprimir e vender. Essa condição especial some quando você fechar.</p>
+
+            <img class="ep-mockup" src="assets/mockup - navio.png" alt="Pack STL Navios de Guerra" loading="lazy">
+
+            <div class="ep-price-row">
+                <span class="ep-price-old">R$ 27,90</span>
+                <span class="ep-price-new">R$ 17,90</span>
+                <span class="ep-discount-tag">-36%</span>
+            </div>
+
+            <a id="exit-popup-cta" href="https://ggcheckout.app/checkout/v5/QTt8lqVm1Ex27EsmHdir" class="ep-cta-btn" target="_blank" rel="noopener noreferrer">
+                🚢 QUERO GARANTIR COM DESCONTO
+            </a>
+            <button class="ep-decline" id="exit-popup-decline">Não, prefiro pagar mais caro depois</button>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        var SESSION_KEY = 'exitPopupShown';
+        var overlay = document.getElementById('exit-popup-overlay');
+        var closeBtn = document.getElementById('exit-popup-close');
+        var declineBtn = document.getElementById('exit-popup-decline');
+        var shown = false;
+
+        function showPopup() {
+            if (shown) return;
+            shown = true;
+            sessionStorage.setItem(SESSION_KEY, '1');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hidePopup() {
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Already shown this session? Skip.
+        if (sessionStorage.getItem(SESSION_KEY)) { shown = true; }
+
+        // --- Trigger 1: mouse leaves the top of the viewport ---
+        document.addEventListener('mouseleave', function(e) {
+            if (e.clientY < 10) { showPopup(); }
+        });
+
+        // --- Trigger 2: user returns to the tab after leaving ---
+        document.addEventListener('visibilitychange', function() {
+            if (document.visibilityState === 'visible') {
+                // Small delay so it feels intentional, not instant
+                setTimeout(showPopup, 400);
+            }
+        });
+
+        // --- Trigger 3: mobile – user presses back / scroll to very top fast ---
+        var lastScrollY = window.scrollY;
+        var scrollCheckDelay;
+        window.addEventListener('scroll', function() {
+            clearTimeout(scrollCheckDelay);
+            scrollCheckDelay = setTimeout(function() {
+                var delta = lastScrollY - window.scrollY;
+                if (delta > 120 && window.scrollY < 60) { showPopup(); }
+                lastScrollY = window.scrollY;
+            }, 80);
+        }, { passive: true });
+
+        // --- Close handlers ---
+        closeBtn.addEventListener('click', hidePopup);
+        declineBtn.addEventListener('click', hidePopup);
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) { hidePopup(); }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') { hidePopup(); }
+        });
+
+        // Pass UTM params to the popup CTA link (same ghost tracking logic as page)
+        var ctaLink = document.getElementById('exit-popup-cta');
+        try {
+            var params = new URLSearchParams(window.location.search);
+            var utmKeys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','campaign_id','adset_id','ad_id','src','ad'];
+            var url = new URL(ctaLink.href);
+            utmKeys.forEach(function(k) {
+                var v = params.get(k);
+                if (v && !url.searchParams.has(k)) url.searchParams.set(k, v);
+            });
+            ctaLink.href = url.toString();
+        } catch(err) {}
+    })();
+    </script>
+
+</body>
+
+</html>
